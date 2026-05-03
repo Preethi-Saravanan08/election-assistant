@@ -1,0 +1,411 @@
+/* ============================================================
+   theme.css
+   Global design tokens + base styles for Election Assistant.
+   Fully responsive: mobile (≤768px) + laptop (≥769px)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Design tokens ──────────────────────────────────────────── */
+:root {
+  /* Brand palette */
+  --blue-900: #042C53;
+  --blue-800: #0C447C;
+  --blue-600: #185FA5;
+  --blue-400: #378ADD;
+  --blue-200: #85B7EB;
+  --blue-100: #B5D4F4;
+  --blue-50:  #E6F1FB;
+
+  --amber-400: #BA7517;
+  --amber-100: #FAC775;
+  --amber-50:  #FAEEDA;
+
+  --green-600: #3B6D11;
+  --green-200: #97C459;
+  --green-50:  #EAF3DE;
+
+  --teal-600:  #0F6E56;
+  --teal-50:   #E1F5EE;
+
+  --coral-600: #993C1D;
+  --coral-50:  #FAECE7;
+
+  --gray-50:  #F1EFE8;
+  --gray-200: #B4B2A9;
+  --gray-600: #5F5E5A;
+
+  /* Semantic */
+  --color-primary:      var(--blue-600);
+  --color-primary-dark: var(--blue-800);
+  --color-accent:       var(--amber-400);
+  --color-success:      var(--green-600);
+  --color-danger:       #A32D2D;
+
+  /* Backgrounds */
+  --bg-page:    #F5F7FA;
+  --bg-card:    #FFFFFF;
+  --bg-input:   #F1F3F7;
+  --bg-sidebar: #0C447C;
+
+  /* Text */
+  --text-primary:   #1A1A2E;
+  --text-secondary: #5A6070;
+  --text-muted:     #9AA0AD;
+
+  /* Borders */
+  --border-light: rgba(0,0,0,0.08);
+  --border-mid:   rgba(0,0,0,0.14);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+
+  /* Fonts */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Layout — mobile defaults */
+  --max-width:        480px;
+  --navbar-height:    60px;
+  --bottom-nav-height:64px;
+  --sidebar-width:    220px;
+}
+
+/* ── Base reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+input, textarea {
+  font-family: var(--font-body);
+  outline: none;
+}
+
+/* ── Utility classes ────────────────────────────────────────── */
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted     { color: var(--text-muted); }
+.text-accent    { color: var(--color-accent); }
+.text-success   { color: var(--color-success); }
+.text-danger    { color: var(--color-danger); }
+
+.font-heading { font-family: var(--font-heading); }
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 4px; }
+
+
+/* ============================================================
+   MOBILE LAYOUT  (default — up to 768px)
+   ============================================================ */
+.app-shell {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg-card);
+  position: relative;
+  box-shadow: 0 0 40px rgba(0,0,0,0.08);
+}
+
+.page-content {
+  padding-top: var(--navbar-height);
+  padding-bottom: var(--bottom-nav-height);
+  min-height: 100vh;
+}
+
+/* Sidebar is hidden on mobile */
+.side-nav { display: none; }
+
+/* Bottom nav visible on mobile */
+.bottom-nav { display: flex; }
+
+
+/* ============================================================
+   LAPTOP / DESKTOP LAYOUT  (≥769px)
+   ============================================================ */
+@media (min-width: 769px) {
+
+  body {
+    background: var(--bg-page);
+  }
+
+  /* Full-width shell with sidebar */
+  .app-shell {
+    max-width: 100%;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  /* Main content area grows */
+  .page-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding-top: 0;
+    padding-bottom: 0;
+    min-height: 100vh;
+    background: var(--bg-page);
+    overflow-y: auto;
+  }
+
+  /* Inner page wrapper — centered column */
+  .desktop-content-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 40px;
+  }
+
+  /* Sidebar visible on desktop */
+  .side-nav {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--bg-sidebar);
+    z-index: 200;
+    padding: 28px 0 24px;
+    overflow: hidden;
+  }
+
+  /* Bottom nav hidden on desktop */
+  .bottom-nav { display: none !important; }
+
+  /* Hero banner wider padding */
+  .hero-banner {
+    border-radius: var(--radius-lg);
+    margin-bottom: 24px;
+  }
+
+  /* 4-column action grid on desktop */
+  .action-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  /* Two-column content split (e.g. score + timeline) */
+  .desktop-two-col {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+/* ============================================================
+   TABLET  (≥500px and <769px)
+   ============================================================ */
+@media (min-width: 500px) and (max-width: 768px) {
+  .app-shell {
+    max-width: 520px;
+  }
+  .action-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+
+/* ============================================================
+   SIDEBAR STYLES
+   ============================================================ */
+.side-nav__logo {
+  padding: 0 20px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 12px;
+}
+
+.side-nav__logo-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.side-nav__logo-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 3px;
+}
+
+.side-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  margin: 2px 10px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  transition: background 0.18s, color 0.18s;
+  cursor: pointer;
+}
+
+.side-nav__item:hover {
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+}
+
+.side-nav__item.active {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-weight: 600;
+}
+
+.side-nav__item-icon {
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+}
+
+.side-nav__spacer {
+  flex: 1;
+}
+
+.side-nav__logout {
+  margin: 0 10px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  width: calc(100% - 20px);
+  text-align: left;
+}
+
+.side-nav__logout:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
+
+/* ============================================================
+   BOTTOM NAV STYLES
+   ============================================================ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--max-width);
+  height: var(--bottom-nav-height);
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-light);
+  z-index: 100;
+}
+
+.bottom-nav__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.bottom-nav__item.active {
+  color: var(--blue-600);
+  font-weight: 600;
+}
+
+.bottom-nav__item:not(.active) {
+  color: var(--text-muted);
+}
+
+
+/* ============================================================
+   CARD HOVER LIFT (universal)
+   ============================================================ */
+.action-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+.action-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+
+/* ============================================================
+   RESPONSIVE FORM (Login/Register)
+   ============================================================ */
+@media (min-width: 769px) {
+  .auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg-page);
+  }
+
+  .auth-page__left {
+    background: linear-gradient(145deg, var(--blue-800), var(--blue-400));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    color: #fff;
+  }
+
+  .auth-page__right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 420px;
+  }
+}
